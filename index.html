@@ -1,0 +1,85 @@
+<!DOCTYPE html><html lang="uz"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover"><title>BMF Bank</title>
+<meta name="theme-color" content="#0e1621"><meta name="robots" content="noindex"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="BMF Bank"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+:root{--bg:#0e1621;--card:#1b2735;--card2:#213141;--line:#26384a;--ink:#f3f6f9;--mut:#9db0c2;--mut2:#7f94a8;--kir:#2fae74;--chi:#e07b39;--amb:#ffc24b;--ambb:#3a2f1c}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--ink);font:15px/1.4 system-ui,"Segoe UI",Roboto,sans-serif;font-variant-numeric:tabular-nums}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+#app{max-width:520px;margin:0 auto;min-height:100%;padding:calc(12px + env(safe-area-inset-top)) 14px 40px}
+.top{display:flex;align-items:center;justify-content:space-between;margin:2px 2px 12px}.top h1{font-size:19px;margin:0}.top button{color:var(--mut);font-size:13px;padding:8px 0 8px 14px}
+.hero{background:linear-gradient(140deg,#17855a,#0a5f46);border-radius:18px;padding:16px 18px}.hero span{font-size:13px;color:#d5efe3}.hero b{display:block;font-size:30px;line-height:1.2;font-weight:700;letter-spacing:-.3px}.hero b i,.t b i{font-style:normal;font-size:.55em;font-weight:500;opacity:.85}
+.warn{background:var(--ambb);color:var(--amb);border-radius:14px;padding:11px 14px;margin-top:10px;font-size:13.5px}
+.seg{display:grid;grid-template-columns:1fr 1fr 1fr;background:var(--card);border-radius:12px;padding:3px;margin-top:14px}.seg button{padding:9px 0;border-radius:10px;color:var(--mut);font-weight:600;font-size:14px}.seg .on{background:var(--card2);color:var(--ink)}
+.nav{display:flex;align-items:center;justify-content:space-between;margin:8px 0}.nav button{width:44px;height:44px;font-size:24px;color:var(--mut)}.nav button:disabled{opacity:.25}.nav b{font-size:15.5px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.t,.c{background:var(--card);border-radius:16px;padding:13px 15px}.t span{font-size:13px;color:var(--mut);display:flex;align-items:center;gap:7px}.dot{width:9px;height:9px;border-radius:3px;flex:none}.t b{font-size:20px;display:block;margin-top:3px;white-space:nowrap}.t small{color:var(--mut2);font-size:12px}
+h2{font-size:14px;font-weight:600;color:var(--mut);margin:20px 4px 8px}
+.c{padding:4px 15px}.r{padding:12px 0;border-top:1px solid var(--line);width:100%;text-align:left;display:block}.r:first-child{border-top:0}
+.l{display:flex;justify-content:space-between;gap:12px;align-items:baseline}.l span:first-child{min-width:0;overflow-wrap:anywhere}.l span:last-child:not(:first-child){white-space:nowrap}.l b{white-space:nowrap;font-weight:600}
+.bar{height:6px;border-radius:3px;background:var(--line);margin-top:8px;overflow:hidden}.bar i{display:block;height:100%;border-radius:0 3px 3px 0}
+.m{color:var(--mut2);font-size:12.5px}.sub{padding:8px 0 0 12px;font-size:14px;color:var(--mut)}.sub .l{padding:4px 0}
+.no{color:var(--mut2);padding:16px 0;text-align:center;font-size:14px}
+.lg{display:flex;gap:16px;font-size:12.5px;color:var(--mut);padding:10px 0 2px}.lg span{display:flex;align-items:center;gap:6px}
+#tip{min-height:20px;font-size:13px;color:var(--ink);padding:4px 0}
+.ch{display:flex;gap:8px;margin-bottom:8px}.ch button{padding:7px 14px;border-radius:20px;background:var(--card);color:var(--mut);font-size:13.5px}.ch .on{background:var(--card2);color:var(--ink)}
+.more{width:100%;padding:13px;color:var(--mut);text-align:center}
+#pin{max-width:320px;margin:0 auto;padding-top:11vh;text-align:center}#pin h1{font-size:22px;margin:0 0 6px}#pin p{color:var(--mut);margin:0 0 20px;min-height:42px}
+.ds{display:flex;gap:13px;justify-content:center;margin-bottom:26px;min-height:14px}.ds i{width:13px;height:13px;border-radius:50%;background:var(--kir)}
+.kp{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.kp button{height:62px;border-radius:18px;background:var(--card);font-size:24px}.kp button:active{background:var(--card2)}.kp .ok{background:var(--kir);font-size:17px;font-weight:600}
+[hidden]{display:none!important}
+</style></head><body>
+<div id="pin"><h1>BMF Bank</h1><p id="px">Паролни киритинг</p><div class="ds" id="ds"></div><div class="kp" id="kp"></div></div>
+<div id="app" hidden></div>
+<script>
+var API='https://script.google.com/macros/s/AKfycbxV9lR3D_PQS6uFZrJWetoX2eD70ezdYF6B4HCdSeLbQOgHGNNzwY_wKDnMwI65CRdc2g/exec';
+var D=null,PAR='',U='kun',K=Date.now(),F='all',OCH={},SON=30,TZ=5*36e5,KUN=864e5,BAND=false,CHET=0;
+var OY=['январь','февраль','март','апрель','май','июнь','июль','август','сентябрь','октябрь','ноябрь','декабрь'],HK=['якшанба','душанба','сешанба','чоршанба','пайшанба','жума','шанба'],HQ=['Як','Ду','Се','Чо','Па','Жу','Ша'];
+var $=function(i){return document.getElementById(i)},E=function(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+function P(x){return Math.round(x).toString().replace(/\B(?=(\d{3})+(?!\d))/g,'\u00a0')}
+function Q(x){x=Math.round(x);return x>=1e6?(x/1e6).toFixed(1).replace('.',',')+' млн':x>=1e3?Math.round(x/1e3)+' минг':''+x}
+function d5(t){return new Date(t+TZ)}
+function k0(t){return Math.floor((t+TZ)/KUN)*KUN-TZ}
+function oraliq(u,t){var a=k0(t),d=d5(a);if(u==='kun')return[a,a+KUN];if(u==='hafta'){a-=((d.getUTCDay()+6)%7)*KUN;return[a,a+7*KUN]}return[Date.UTC(d.getUTCFullYear(),d.getUTCMonth(),1)-TZ,Date.UTC(d.getUTCFullYear(),d.getUTCMonth()+1,1)-TZ]}
+function nom(u,o){var a=d5(o[0]),b=d5(o[1]-KUN);if(u==='kun')return(k0(Date.now())===o[0]?'Бугун, ':k0(Date.now())-KUN===o[0]?'Кеча, ':HK[a.getUTCDay()]+', ')+a.getUTCDate()+' '+OY[a.getUTCMonth()];if(u==='oy')return OY[a.getUTCMonth()]+' '+a.getUTCFullYear();return a.getUTCDate()+(a.getUTCMonth()!==b.getUTCMonth()?' '+OY[a.getUTCMonth()]:'')+' – '+b.getUTCDate()+' '+OY[b.getUTCMonth()]}
+function soat(t){var d=d5(t),z=function(n){return('0'+n).slice(-2)};return z(d.getUTCHours())+':'+z(d.getUTCMinutes())}
+function hisob(o){var h={k:0,c:0,qk:0,m:{},t:{},n:{},bor:0},q=function(b,k,v){b[k]=(b[k]||0)+v};D.r.forEach(function(x){if(x[0]<o[0]||x[0]>=o[1])return;if(x[5]==='QR комиссия'){h.qk+=x[3];return}if(x[2]!==0)return;h.bor++;if(x[1]){h.k+=x[3];q(h.m,x[5],x[3])}else{h.c+=x[3];q(h.t,x[7],x[3]);h.n[x[7]]=h.n[x[7]]||{};q(h.n[x[7]],x[6]||'Номаълум',x[3])}});return h}
+function uzilish(){var a=D.r.filter(function(x){return x[2]===0}),u=[],mos=function(p,x){return Math.abs(p[4]+(x[1]?x[3]:-x[3])-x[4])<.01},p=a.shift();while(a.length){var i=0;for(var k=0;k<a.length&&a[k][0]-a[0][0]<=6e5;k++)if(mos(p,a[k])){i=k;break}var x=a.splice(i,1)[0];if(!mos(p,x))u.push([p[0],x[0],x[4]-(x[1]?x[3]:-x[3])-p[4]]);p=x}return{u:u,q:p?p[4]:null}}
+function kam(o){return Object.keys(o).sort(function(a,b){return o[b]-o[a]})}
+function fz(a,b){var f=100*a/b;return f<1?'<1%':Math.round(f)+'%'}
+function chiz(){
+  var o=oraliq(U,K),h=hisob(o),z=uzilish(),old=oraliq(U,o[0]-1),bosh=D.r.length?D.r[0][0]:Date.now(),s='';
+  var sol=function(a,b){if(bosh>old[0]||Date.now()<o[1]||!b)return'';var f=Math.round(100*(a-b)/b);return'<small>'+(f>0?'+':'')+f+'% олдингисига нисбатан</small>'};
+  var e=sol(1,1)?hisob(old):{k:0,c:0};
+  s+='<div class="top"><h1>BMF Bank</h1><button onclick="yangila()">'+(BAND?'Юкланмоқда…':'↻ '+soat(D.vaqt))+'</button></div>';
+  s+='<div class="hero"><span>Ҳисобдаги қолдиқ</span><b>'+(z.q===null?'–':P(z.q)+' <i>сўм</i>')+'</b></div>';
+  var y=z.u.filter(function(x){return x[1]>Date.now()-7*KUN});
+  if(y.length){var g=y[y.length-1],dd=function(t){var d=d5(t);return('0'+d.getUTCDate()).slice(-2)+'.'+('0'+(d.getUTCMonth()+1)).slice(-2)+' '+soat(t)};s+='<div class="warn">⚠ SMS етишмаяпти: '+dd(g[0])+' дан '+dd(g[1])+' гача, '+(g[2]<0?'чиқим ':'кирим ')+P(Math.abs(g[2]))+' сўм'+(y.length>1?' ва яна '+(y.length-1)+' та':'')+'. Матнини жадвалдаги «Қўлда» варағига қўйинг.</div>'}
+  s+='<div class="seg">'+[['kun','Кун'],['hafta','Ҳафта'],['oy','Ой']].map(function(x){return'<button class="'+(U===x[0]?'on':'')+'" onclick="U=\''+x[0]+'\';SON=30;chiz()">'+x[1]+'</button>'}).join('')+'</div>';
+  s+='<div class="nav"><button aria-label="Олдинги" '+(o[0]<=bosh?'disabled':'')+' onclick="K='+(o[0]-1)+';SON=30;chiz()">‹</button><b>'+nom(U,o)+'</b><button aria-label="Кейинги" '+(o[1]>Date.now()?'disabled':'')+' onclick="K='+o[1]+';SON=30;chiz()">›</button></div>';
+  s+='<div class="two"><div class="t"><span><i class="dot" style="background:var(--kir)"></i>Кирим</span><b>'+P(h.k)+'</b>'+sol(h.k,e.k)+'</div><div class="t"><span><i class="dot" style="background:var(--chi)"></i>Чиқим</span><b>'+P(h.c)+'</b>'+sol(h.c,e.c)+'</div></div>';
+  if(U!=='kun')s+=ustun(o);
+  s+='<h2>Пул қаердан тушди</h2><div class="c">'+(h.k?kam(h.m).map(function(k){return'<div class="r"><div class="l"><span>'+E(k)+' <span class="m">'+fz(h.m[k],h.k)+'</span></span><b>'+P(h.m[k])+'</b></div><div class="bar"><i style="background:var(--kir);width:'+100*h.m[k]/h.k+'%"></i></div></div>'}).join(''):'<div class="no">Кирим йўқ</div>')+'</div>';
+  s+='<h2>Пул қаерга кетди</h2><div class="c">'+(h.c?kam(h.t).map(function(k,i){return'<button class="r" onclick="OCH['+i+']=!OCH['+i+'];chiz()"><div class="l"><span>'+E(k)+' <span class="m">'+fz(h.t[k],h.c)+'\u00a0'+(OCH[i]?'▴':'▾')+'</span></span><b>'+P(h.t[k])+'</b></div><div class="bar"><i style="background:var(--chi);width:'+100*h.t[k]/h.c+'%"></i></div>'+(OCH[i]?'<div class="sub">'+kam(h.n[k]).map(function(n){return'<div class="l"><span>'+E(n)+'</span><span>'+P(h.n[k][n])+'</span></div>'}).join('')+'</div>':'')+'</button>'}).join(''):'<div class="no">Чиқим йўқ</div>')+'</div>';
+  if(h.qk)s+='<h2>QR комиссияси</h2><div class="c"><div class="r"><div class="l"><span>Банк киримдан олдин ушлаган</span><b>'+P(h.qk)+'</b></div></div></div>';
+  var a=D.r.filter(function(x){return x[0]>=o[0]&&x[0]<o[1]&&x[2]===0&&(F==='all'||(F==='k')===!!x[1])}).reverse(),kk='';
+  s+='<h2>Амаллар</h2><div class="ch">'+[['all','Ҳаммаси'],['k','Кирим'],['c','Чиқим']].map(function(x){return'<button class="'+(F===x[0]?'on':'')+'" onclick="F=\''+x[0]+'\';SON=30;chiz()">'+x[1]+'</button>'}).join('')+'</div><div class="c">'+(a.length?a.slice(0,SON).map(function(x){var d=d5(x[0]);return'<div class="r"><div class="l"><span>'+E(x[1]?x[5]:x[6]||'Номаълум')+'</span><b>'+(x[1]?'+':'−')+P(x[3])+'</b></div><div class="l m"><span>'+(U==='kun'?'':d.getUTCDate()+' '+OY[d.getUTCMonth()]+', ')+soat(x[0])+(x[1]?'':' · '+E(x[7]))+'</span><span>қолдиқ '+P(x[4])+'</span></div></div>'}).join(''):'<div class="no">Амал йўқ</div>')+(a.length>SON?'<button class="more r" onclick="SON+=50;chiz()">Яна кўрсатиш ('+(a.length-SON)+')</button>':'')+'</div>';
+  $('app').innerHTML=s;
+}
+var UST=[];
+function ustun(o){UST=[];for(var t=o[0];t<o[1];t+=KUN){var h=hisob([t,t+KUN]);UST.push([t,h.k,h.c])}
+  var W=440,H=150,n=UST.length,w=W/n,b=Math.max(3,Math.min(18,(w-6)/2)),mx=Math.max.apply(null,UST.map(function(x){return Math.max(x[1],x[2])}).concat([1])),s='',B=function(x,v,c){var y=v/mx*(H-34);return v?'<path fill="'+c+'" d="M'+x+','+(H-18)+'v-'+Math.max(0,y-3)+'q0,-3 3,-3h'+Math.max(0,b-6)+'q3,0 3,3v'+Math.max(0,y-3)+'z"/>':''};
+  s='<line x1="0" x2="'+W+'" y1="'+(H-17.5)+'" y2="'+(H-17.5)+'" stroke="var(--line)"/><text x="0" y="10" font-size="11" fill="var(--mut2)">энг кўпи '+Q(mx)+'</text>';
+  UST.forEach(function(x,i){var c=i*w+w/2,d=d5(x[0]);s+=B(c-b-1,x[1],'var(--kir)')+B(c+1,x[2],'var(--chi)');if(n<8||i%5===0)s+='<text x="'+c+'" y="'+(H-3)+'" font-size="11" text-anchor="middle" fill="var(--mut2)">'+(n<8?HQ[d.getUTCDay()]+' '+d.getUTCDate():d.getUTCDate())+'</text>';s+='<rect x="'+i*w+'" y="0" width="'+w+'" height="'+H+'" fill="transparent" onclick="tip('+i+')" onmouseenter="tip('+i+')"/>'});
+  return'<h2>Кунлар бўйича</h2><div class="c"><div class="lg"><span><i class="dot" style="background:var(--kir)"></i>Кирим</span><span><i class="dot" style="background:var(--chi)"></i>Чиқим</span></div><svg viewBox="0 0 '+W+' '+H+'" width="100%" role="img" aria-label="Кунлик кирим ва чиқим">'+s+'</svg><div id="tip" class="m">Устунни босинг, аниқ сумма чиқади</div></div>'}
+function tip(i){var x=UST[i],d=d5(x[0]);$('tip').className='';$('tip').textContent=d.getUTCDate()+' '+OY[d.getUTCMonth()]+': кирим '+P(x[1])+', чиқим '+P(x[2])}
+function ol(cb){BAND=true;fetch(API,{method:'POST',body:JSON.stringify({parol:PAR})}).then(function(r){return r.json()}).then(function(j){BAND=false;cb(j)}).catch(function(){BAND=false;cb({xato:'aloqa'})})}
+function yangila(){if(BAND)return;ol(function(j){if(j.xato==='aloqa'){chiz();alert_();return}if(j.xato)return qulf(j);D=j;chiz()});chiz()}
+function alert_(){var w=document.createElement('div');w.className='warn';w.textContent='Уланиб бўлмади. Кўриниб тургани '+soat(D.vaqt)+' даги маълумот.';$('app').insertBefore(w,$('app').children[1])}
+var XT={parol:'Пароль нотўғри',blok:'Кўп марта хато терилди. 10 дақиқадан кейин уриниб кўринг.',sozlanmagan:'Пароль ҳали ўрнатилмаган',aloqa:'Уланиб бўлмади. Интернетни текширинг.'};
+function qulf(j){D=null;PAR='';$('app').hidden=true;$('app').innerHTML='';$('pin').hidden=false;nuqta();$('px').textContent=j?XT[j.xato]+(j.xato==='parol'&&j.qoldi<4?'. Яна '+j.qoldi+' та уриниш қолди':''):'Паролни киритинг'}
+function nuqta(){$('ds').innerHTML=PAR.replace(/./g,'<i></i>')}
+function bos(k){if(BAND)return;if(k==='⌫')PAR=PAR.slice(0,-1);else if(k==='ok'){if(PAR.length<6){$('px').textContent='Пароль камида 6 та рақам';return}$('px').textContent='Текширилмоқда…';ol(function(j){if(j.xato)return qulf(j);D=j;K=Date.now();$('pin').hidden=true;$('app').hidden=false;chiz()});return}else if(PAR.length<12)PAR+=k;nuqta()}
+$('kp').innerHTML=['1','2','3','4','5','6','7','8','9','⌫','0','ok'].map(function(k){return'<button class="'+(k==='ok'?'ok':'')+'" onclick="bos(\''+k+'\')">'+(k==='ok'?'Кириш':k)+'</button>'}).join('');
+document.addEventListener('keydown',function(e){if($('pin').hidden)return;if(/^\d$/.test(e.key))bos(e.key);else if(e.key==='Backspace')bos('⌫');else if(e.key==='Enter')bos('ok')});
+document.addEventListener('visibilitychange',function(){if(document.hidden)CHET=Date.now();else if(D&&CHET&&Date.now()-CHET>3e5)qulf()});
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
+</script></body></html>
