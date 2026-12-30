@@ -25,9 +25,11 @@ h2{font-size:14px;font-weight:600;color:var(--mut);margin:20px 4px 8px}
 #pin{max-width:320px;margin:0 auto;padding-top:11vh;text-align:center}#pin h1{font-size:22px;margin:0 0 6px}#pin p{color:var(--mut);margin:0 0 20px;min-height:42px}
 .ds{display:flex;gap:13px;justify-content:center;margin-bottom:26px;min-height:14px}.ds i{width:13px;height:13px;border-radius:50%;background:var(--kir)}
 .kp{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.kp button{height:62px;border-radius:18px;background:var(--card);font-size:24px}.kp button:active{background:var(--card2)}.kp .ok{background:var(--kir);font-size:17px;font-weight:600}
+#bk{margin-top:18px;width:100%;height:56px;border-radius:18px;background:var(--card2);font-size:17px;font-weight:600}
+.bt{display:block;width:100%;text-align:left}.c.bt{padding:14px 15px;margin:14px 0}
 [hidden]{display:none!important}
 </style></head><body>
-<div id="pin"><h1>BMF Bank</h1><p id="px">Паролни киритинг</p><div class="ds" id="ds"></div><div class="kp" id="kp"></div></div>
+<div id="pin"><h1>BMF Bank</h1><p id="px">Паролни киритинг</p><div class="ds" id="ds"></div><div class="kp" id="kp"></div><button id="bk" hidden onclick="barmoq()">Бармоқ изи билан кириш</button></div>
 <div id="app" hidden></div>
 <script>
 var API='https://script.google.com/macros/s/AKfycbxV9lR3D_PQS6uFZrJWetoX2eD70ezdYF6B4HCdSeLbQOgHGNNzwY_wKDnMwI65CRdc2g/exec';
@@ -53,6 +55,7 @@ function chiz(){
   s+='<div class="hero"><span>Ҳисобдаги қолдиқ</span><b>'+(z.q===null?'–':P(z.q)+' <i>сўм</i>')+'</b></div>';
   var y=z.u.filter(function(x){return x[1]>Date.now()-7*KUN});
   if(y.length){var g=y[y.length-1],dd=function(t){var d=d5(t);return('0'+d.getUTCDate()).slice(-2)+'.'+('0'+(d.getUTCMonth()+1)).slice(-2)+' '+soat(t)};s+='<div class="warn">⚠ SMS етишмаяпти: '+dd(g[0])+' дан '+dd(g[1])+' гача, '+(g[2]<0?'чиқим ':'кирим ')+P(Math.abs(g[2]))+' сўм'+(y.length>1?' ва яна '+(y.length-1)+' та':'')+'. Матнини жадвалдаги «Қўлда» варағига қўйинг.</div>'}
+  if(BOR&&!BI())s+='<button class="c bt" onclick="bYoq()"><div class="l"><span>Бармоқ изи билан киришни ёқиш</span><b>›</b></div><div class="m" id="bx">Парол ҳам ўз кучида қолади</div></button>';
   s+='<div class="seg">'+[['kun','Кун'],['hafta','Ҳафта'],['oy','Ой']].map(function(x){return'<button class="'+(U===x[0]?'on':'')+'" onclick="U=\''+x[0]+'\';SON=30;chiz()">'+x[1]+'</button>'}).join('')+'</div>';
   s+='<div class="nav"><button aria-label="Олдинги" '+(o[0]<=bosh?'disabled':'')+' onclick="K='+(o[0]-1)+';SON=30;chiz()">‹</button><b>'+nom(U,o)+'</b><button aria-label="Кейинги" '+(o[1]>Date.now()?'disabled':'')+' onclick="K='+o[1]+';SON=30;chiz()">›</button></div>';
   s+='<div class="two"><div class="t"><span><i class="dot" style="background:var(--kir)"></i>Кирим</span><b>'+P(h.k)+'</b>'+sol(h.k,e.k)+'</div><div class="t"><span><i class="dot" style="background:var(--chi)"></i>Чиқим</span><b>'+P(h.c)+'</b>'+sol(h.c,e.c)+'</div></div>';
@@ -62,6 +65,7 @@ function chiz(){
   if(h.qk)s+='<h2>QR комиссияси</h2><div class="c"><div class="r"><div class="l"><span>Банк киримдан олдин ушлаган</span><b>'+P(h.qk)+'</b></div></div></div>';
   var a=D.r.filter(function(x){return x[0]>=o[0]&&x[0]<o[1]&&x[2]===0&&(F==='all'||(F==='k')===!!x[1])}).reverse(),kk='';
   s+='<h2>Амаллар</h2><div class="ch">'+[['all','Ҳаммаси'],['k','Кирим'],['c','Чиқим']].map(function(x){return'<button class="'+(F===x[0]?'on':'')+'" onclick="F=\''+x[0]+'\';SON=30;chiz()">'+x[1]+'</button>'}).join('')+'</div><div class="c">'+(a.length?a.slice(0,SON).map(function(x){var d=d5(x[0]);return'<div class="r"><div class="l"><span>'+E(x[1]?x[5]:x[6]||'Номаълум')+'</span><b>'+(x[1]?'+':'−')+P(x[3])+'</b></div><div class="l m"><span>'+(U==='kun'?'':d.getUTCDate()+' '+OY[d.getUTCMonth()]+', ')+soat(x[0])+(x[1]?'':' · '+E(x[7]))+'</span><span>қолдиқ '+P(x[4])+'</span></div></div>'}).join(''):'<div class="no">Амал йўқ</div>')+(a.length>SON?'<button class="more r" onclick="SON+=50;chiz()">Яна кўрсатиш ('+(a.length-SON)+')</button>':'')+'</div>';
+  if(BI())s+='<button class="more bt" style="text-align:center;margin-top:18px" onclick="localStorage.removeItem(BN);chiz()">Бармоқ изини ўчириш</button>';
   $('app').innerHTML=s;
 }
 var UST=[];
@@ -76,10 +80,30 @@ function yangila(){if(BAND)return;ol(function(j){if(j.xato==='aloqa'){chiz();ale
 function alert_(){var w=document.createElement('div');w.className='warn';w.textContent='Уланиб бўлмади. Кўриниб тургани '+soat(D.vaqt)+' даги маълумот.';$('app').insertBefore(w,$('app').children[1])}
 var XT={parol:'Пароль нотўғри',blok:'Кўп марта хато терилди. 10 дақиқадан кейин уриниб кўринг.',sozlanmagan:'Пароль ҳали ўрнатилмаган',aloqa:'Уланиб бўлмади. Интернетни текширинг.'};
 function qulf(j){D=null;PAR='';$('app').hidden=true;$('app').innerHTML='';$('pin').hidden=false;nuqta();$('px').textContent=j?XT[j.xato]+(j.xato==='parol'&&j.qoldi<4?'. Яна '+j.qoldi+' та уриниш қолди':''):'Паролни киритинг'}
-function nuqta(){$('ds').innerHTML=PAR.replace(/./g,'<i></i>')}
-function bos(k){if(BAND)return;if(k==='⌫')PAR=PAR.slice(0,-1);else if(k==='ok'){if(PAR.length<6){$('px').textContent='Пароль камида 6 та рақам';return}$('px').textContent='Текширилмоқда…';ol(function(j){if(j.xato)return qulf(j);D=j;K=Date.now();$('pin').hidden=true;$('app').hidden=false;chiz()});return}else if(PAR.length<12)PAR+=k;nuqta()}
+function kir(b){$('px').textContent='Текширилмоқда…';ol(function(j){if(j.xato){if(b&&j.xato==='parol')localStorage.removeItem(BN);qulf(j);if(b&&j.xato==='parol')$('px').textContent='Парол алмашган. Янги паролни теринг.';return}D=j;K=Date.now();$('pin').hidden=true;$('app').hidden=false;chiz()})}
+function nuqta(){$('bk').hidden=!(BOR&&BI());$('ds').innerHTML=PAR.replace(/./g,'<i></i>')}
+function bos(k){if(BAND)return;if(k==='⌫')PAR=PAR.slice(0,-1);else if(k==='ok'){if(PAR.length<6){$('px').textContent='Пароль камида 6 та рақам';return}kir();return}else if(PAR.length<12)PAR+=k;nuqta()}
 $('kp').innerHTML=['1','2','3','4','5','6','7','8','9','⌫','0','ok'].map(function(k){return'<button class="'+(k==='ok'?'ok':'')+'" onclick="bos(\''+k+'\')">'+(k==='ok'?'Кириш':k)+'</button>'}).join('');
 document.addEventListener('keydown',function(e){if($('pin').hidden)return;if(/^\d$/.test(e.key))bos(e.key);else if(e.key==='Backspace')bos('⌫');else if(e.key==='Enter')bos('ok')});
-document.addEventListener('visibilitychange',function(){if(document.hidden)CHET=Date.now();else if(D&&CHET&&Date.now()-CHET>3e5)qulf()});
+document.addEventListener('visibilitychange',function(){if(document.hidden)CHET=Date.now();else if(D&&CHET&&Date.now()-CHET>3e5){qulf();barmoq(1)}});
+// Бармоқ изи: парол қурилманинг ҳимояланган калити (WebAuthn PRF) билан шифрланади, калит фақат бармоқ изидан кейин очилади.
+var BN='bmf-bank-biometrika',BOR=false,BKUT=false,TZQ=new TextEncoder().encode('BMF Bank parol v1');
+function BI(){try{return JSON.parse(localStorage.getItem(BN))}catch(e){return null}}
+function b64(b){return btoa(String.fromCharCode.apply(null,new Uint8Array(b)))}
+function u8(s){return Uint8Array.from(atob(s),function(c){return c.charCodeAt(0)})}
+function tas(n){return crypto.getRandomValues(new Uint8Array(n))}
+function natija(c){var p=c.getClientExtensionResults().prf;return p&&p.results&&p.results.first}
+function sora(id){return navigator.credentials.get({publicKey:{challenge:tas(32),allowCredentials:[{type:'public-key',id:id,transports:['internal']}],userVerification:'required',timeout:60000,extensions:{prf:{eval:{first:TZQ}}}}}).then(natija)}
+function kalit(x){return crypto.subtle.importKey('raw',x,'HKDF',false,['deriveKey']).then(function(k){return crypto.subtle.deriveKey({name:'HKDF',hash:'SHA-256',salt:new Uint8Array(32),info:TZQ},k,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])})}
+async function bYoq(){if(BKUT)return;BKUT=true;var p=PAR,yoz=function(m){if($('bx'))$('bx').textContent=m};
+  try{var c=await navigator.credentials.create({publicKey:{challenge:tas(32),rp:{name:'BMF Bank'},user:{id:new TextEncoder().encode('bmf-bank'),name:'BMF Bank',displayName:'BMF Bank'},pubKeyCredParams:[{type:'public-key',alg:-7},{type:'public-key',alg:-257}],authenticatorSelection:{authenticatorAttachment:'platform',residentKey:'required',userVerification:'required'},timeout:60000,extensions:{prf:{eval:{first:TZQ}}}}});
+    var x=natija(c)||await sora(c.rawId);if(!x){yoz('Бу телефонда хавфсиз сақлаб бўлмади, парол билан кираверинг');return}
+    var iv=tas(12),ct=await crypto.subtle.encrypt({name:'AES-GCM',iv:iv},await kalit(x),new TextEncoder().encode(p));
+    localStorage.setItem(BN,JSON.stringify({id:b64(c.rawId),iv:b64(iv),ct:b64(ct)}));if(D)chiz()
+  }catch(e){console.warn(e);yoz('Ёқилмади. Қайта босиб кўринг.')}finally{BKUT=false}}
+async function barmoq(ozi){var b=BI();if(!b||!BOR||BKUT||BAND||D)return;BKUT=true;
+  try{var x=await sora(u8(b.id));if(!x)throw 0;PAR=new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:u8(b.iv)},await kalit(x),u8(b.ct)));BKUT=false;kir(1)}
+  catch(e){console.warn(e);if(!ozi)$('px').textContent='Бармоқ изи ўқилмади. Қайта босинг ёки паролни теринг.'}finally{BKUT=false}}
+if(window.PublicKeyCredential&&PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable)PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable().then(function(v){BOR=v;if(D)chiz();else{nuqta();barmoq(1)}});
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
 </script></body></html>
